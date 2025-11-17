@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h3>Record Payment</h3>
+  <div class="card mb-3">
+    <div class="card-body">
+      <form method="post">
+        <div class="mb-3">
+          <label class="form-label">Employee Number</label>
+          <input class="form-control" name="emp_no" required />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Date Paid (YYYY-MM-DD)</label>
+          <input class="form-control" name="date_paid" placeholder="leave empty for today" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Received By</label>
+          <input class="form-control" name="received_by" placeholder="Treasurer" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Notes</label>
+          <input class="form-control" name="notes" />
+        </div>
+        <button class="btn btn-primary" type="submit">Record</button>
+      </form>
+    </div>
+  </div>
+
+  <h5>Staff (quick lookup)</h5>
+  <table class="table table-sm">
+    <thead><tr><th>Emp. No.</th><th>Full Name</th><th>Department</th><th>Status</th></tr></thead>
+    <tbody>
+      {% for s in staff %}
+        <tr><td>{{ s['Emp. No.'] }}</td><td>{{ s['Full Name'] }}</td><td>{{ s['Department'] }}</td><td>{{ s['Status'] }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

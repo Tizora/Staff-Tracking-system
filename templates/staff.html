@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Staff Directory</h3>
+    <form class="d-flex" method="get" action="{{ url_for('staff_directory') }}">
+      <input class="form-control me-2" type="search" name="q" value="{{ q|default('') }}" placeholder="Search name, department, emp no" />
+      <button class="btn btn-outline-primary" type="submit">Search</button>
+    </form>
+  </div>
+  <table class="table table-bordered table-hover table-sm bg-white">
+    <thead class="table-light"><tr><th>Emp. No.</th><th>Full Name</th><th>Department</th><th>Status</th><th>Edit</th></tr></thead>
+    <tbody>
+      {% for s in staff %}
+        <tr>
+          <td>{{ s['Emp. No.'] }}</td>
+          <td>{{ s['Full Name'] }}</td>
+          <td>{{ s['Department'] }}</td>
+          <td>{{ s['Status'] }}</td>
+          <td><a class="btn btn-sm btn-warning" href="{{ url_for('edit_staff', emp_no=s['Emp. No.']) }}">Edit</a></td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

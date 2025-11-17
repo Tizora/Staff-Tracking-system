@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Dashboard — {{ stats['Month'] }}</h3>
+  </div>
+
+  <div class="row mb-3">
+    <div class="col-md-4">
+      <div class="card p-3">
+        <div class="h6">Active Staff</div>
+        <div class="fs-4">{{ stats['Total Active Staff'] }}</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card p-3">
+        <div class="h6">Paid</div>
+        <div class="fs-4">{{ stats['Paid Staff'] }}</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card p-3">
+        <div class="h6">Unpaid</div>
+        <div class="fs-4">{{ stats['Unpaid Staff'] }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-4">
+    <div class="col-md-4">
+      <div class="card mb-3">
+        <div class="card-body">
+          <h5 class="card-title">Collection</h5>
+          <canvas id="collectionRateChart" height="140"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-8">
+      <div class="card mb-3">
+        <div class="card-body">
+          <h5 class="card-title">Department Performance</h5>
+          <canvas id="departmentBarChart" height="140"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-header">Unpaid Staff (Top 10)</div>
+    <div class="card-body p-0">
+      <table class="table mb-0">
+        <thead>
+          <tr><th>Emp. No.</th><th>Name</th><th>Department</th></tr>
+        </thead>
+        <tbody>
+          {% for s in unpaid[:10] %}
+          <tr>
+            <td>{{ s['Emp. No.'] }}</td>
+            <td>{{ s['Full Name'] }}</td>
+            <td>{{ s['Department'] }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6">
+      <div class="card mb-3">
+        <div class="card-header">Recent Payments</div>
+        <ul class="list-group list-group-flush">
+          {% for p in recent %}
+          <li class="list-group-item">{{ p['Full Name'] }} — <span class="text-muted">{{ p['Date Paid'] }}</span></li>
+          {% else %}
+          <li class="list-group-item text-muted">No recent payments</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card mb-3">
+        <div class="card-header">Notes</div>
+        <div class="card-body">
+          <p class="mb-1">Collection rate: <strong>{{ stats['Collection Rate']|round(1) }}%</strong></p>
+          <p class="mb-0">Target: MWK {{ stats['Monthly Target (MWK)']|int }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="text-center text-muted small mt-4">Developed by <a href="https://github.com/Tizora/Staff-Tracking-system" target="_blank">Tizora</a></footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  // collection: [paid, unpaid]
+  const collectionData = [{{ stats['Paid Staff'] }}, {{ stats['Unpaid Staff'] }}];
+
+  const deptLabels = {{ dept_stats | map(attribute='Department') | list | tojson }};
+  const deptPaid = {{ dept_stats | map(attribute='Paid') | list | tojson }};
+  const deptRate = {{ dept_stats | map(attribute='Rate') | list | tojson }};
+
+  new Chart(document.getElementById('collectionRateChart'), {
+    type: 'doughnut',
+    data: { labels: ['Paid','Unpaid'], datasets:[{ data: collectionData, backgroundColor:['#198754','#dc3545'] }] },
+    options: { plugins: { legend: { position: 'bottom' } } }
+  });
+
+  new Chart(document.getElementById('departmentBarChart'), {
+    type: 'bar',
+    data: { labels: deptLabels, datasets: [ { label: 'Paid', data: deptPaid, backgroundColor: '#198754' }, { label: 'Rate (%)', data: deptRate, backgroundColor: '#0dcaf0' } ] },
+    options: { scales: { y: { beginAtZero: true } }, plugins: { legend: { position: 'bottom' } } }
+  });
+</script>
+
+{% endblock %}

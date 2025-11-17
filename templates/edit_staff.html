@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h3>Edit Staff Member</h3>
+  <div class="card mb-3">
+    <div class="card-body">
+      <form method="post">
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Full Name</label>
+            <input class="form-control" name="full_name" value="{{ staff['Full Name'] }}" required />
+          </div>
+          <div class="col-md-3 mb-3">
+            <label class="form-label">First Name</label>
+            <input class="form-control" name="first_name" value="{{ staff['First Name'] }}" />
+          </div>
+          <div class="col-md-3 mb-3">
+            <label class="form-label">Surname</label>
+            <input class="form-control" name="surname" value="{{ staff['Surname'] }}" />
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-2 mb-3">
+            <label class="form-label">Gender</label>
+            <input class="form-control" name="gender" value="{{ staff['Gender'] }}" />
+          </div>
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Department</label>
+            <input class="form-control" name="department" value="{{ staff['Department'] }}" />
+          </div>
+          <div class="col-md-3 mb-3">
+            <label class="form-label">Status</label>
+            <select class="form-select" name="status">
+              <option value="Active" {% if staff['Status']=='Active' %}selected{% endif %}>Active</option>
+              <option value="On Suspension" {% if staff['Status']=='On Suspension' %}selected{% endif %}>On Suspension</option>
+              <option value="Inactive" {% if staff['Status']=='Inactive' %}selected{% endif %}>Inactive</option>
+            </select>
+          </div>
+          <div class="col-md-3 mb-3">
+            <label class="form-label">Monthly Obligation (MWK)</label>
+            <input class="form-control" name="monthly_obligation_(mwk)" value="{{ staff['Monthly Obligation (MWK)'] }}" />
+          </div>
+        </div>
+        <button class="btn btn-success" type="submit">Save Changes</button>
+        <a class="btn btn-secondary" href="{{ url_for('staff_directory') }}">Cancel</a>
+      </form>
+    </div>
+  </div>
+{% endblock %}

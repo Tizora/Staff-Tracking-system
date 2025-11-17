@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h3>Unpaid Staff List</h3>
+  <table class="table table-sm">
+    <thead><tr><th>Emp. No.</th><th>Full Name</th><th>Department</th></tr></thead>
+    <tbody>
+      {% for u in unpaid %}
+        <tr><td>{{ u['Emp. No.'] }}</td><td>{{ u['Full Name'] }}</td><td>{{ u['Department'] }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

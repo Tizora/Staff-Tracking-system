@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h3>Upload Staff CSV / Excel</h3>
+  <div class="card mb-3">
+    <div class="card-body">
+      <form method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+          <label class="form-label">File (CSV or Excel)</label>
+          <input class="form-control" type="file" name="file" accept=".csv,.xls,.xlsx" required />
+        </div>
+        <button class="btn btn-primary" type="submit">Upload and Merge</button>
+      </form>
+    </div>
+  </div>
+
+  <h5>Format</h5>
+  <p>Required columns: <code>Emp. No.</code>, <code>Full Name</code>. Optional columns: <code>First Name</code>, <code>Surname</code>, <code>Gender</code>, <code>Department</code>, <code>Status</code>.</p>
+  <p>Rows with existing <code>Emp. No.</code> will be ignored.</p>
+{% endblock %}

@@ -1,0 +1,40 @@
+<form class="row g-2 mb-3" method="get" action="/">
+  <div class="col-md-3">
+    <label class="form-label">Reporting Period</label>
+    <select class="form-select" name="period">
+      <option value="November 2025">November 2025</option>
+      <option value="October 2025">October 2025</option>
+      <!-- Add more periods as needed -->
+    </select>
+  </div>
+  <div class="col-md-2">
+    <label class="form-label">Department</label>
+    <select class="form-select" name="department">
+      <option value="">All</option>
+      <option value="General">General</option>
+      <option value="AUDIT">AUDIT</option>
+      <option value="MTO">MTO</option>
+      <option value="GCO">GCO</option>
+    </select>
+  </div>
+  <div class="col-md-2">
+    <label class="form-label">Sex</label>
+    <select class="form-select" name="sex">
+      <option value="">All</option>
+      <option value="M">Male</option>
+      <option value="F">Female</option>
+    </select>
+  </div>
+  <div class="col-md-2">
+    <label class="form-label">Status</label>
+    <select class="form-select" name="status">
+      <option value="">All</option>
+      <option value="Active">Active</option>
+      <option value="On Suspension">On Suspension</option>
+      <option value="Inactive">Inactive</option>
+    </select>
+  </div>
+  <div class="col-md-2 align-self-end">
+    <button class="btn btn-primary w-100" type="submit">Apply Filters</button>
+  </div>
+</form>
