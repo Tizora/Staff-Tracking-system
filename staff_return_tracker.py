@@ -85,6 +85,30 @@ class StaffReturnTracker:
     def save_contributions(self):
         """Save contributions to CSV"""
         self.contributions_df.to_csv('contributions_log.csv', index=False)
+
+    def save_staff_data(self):
+        """Save staff dataframe to CSV"""
+        try:
+            self.staff_df.to_csv('staff_master_list.csv', index=False)
+            return True, "Saved staff_master_list.csv"
+        except Exception as e:
+            return False, f"Error saving staff data: {e}"
+
+    def update_staff(self, emp_no, **updates):
+        """Update a staff member by Emp. No. with provided fields and save."""
+        idx = self.staff_df.index[self.staff_df['Emp. No.'] == emp_no].tolist()
+        if not idx:
+            return False, f"Employee number {emp_no} not found"
+
+        i = idx[0]
+        for k, v in updates.items():
+            if k in self.staff_df.columns:
+                self.staff_df.at[i, k] = v
+            else:
+                # allow updating numeric fields by creating them
+                self.staff_df.at[i, k] = v
+
+        return self.save_staff_data()
     
     def record_payment(self, emp_no, amount=5000, date_paid=None, received_by="Treasurer", notes=""):
         """Record a new payment"""
