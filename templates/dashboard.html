@@ -93,13 +93,25 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script>
-  // collection: [paid, unpaid]
-  const collectionData = [{{ stats['Paid Staff'] }}, {{ stats['Unpaid Staff'] }}];
 
-  const deptLabels = {{ dept_stats | map(attribute='Department') | list | tojson }};
-  const deptPaid = {{ dept_stats | map(attribute='Paid') | list | tojson }};
-  const deptRate = {{ dept_stats | map(attribute='Rate') | list | tojson }};
+<!-- Dashboard data injected as JSON to avoid embedding Jinja directly into JS statements -->
+<script id="dashboard-data" type="application/json">
+{{ {
+  "collection": [stats['Paid Staff'], stats['Unpaid Staff']],
+  "deptLabels": (dept_stats | map(attribute='Department') | list),
+  "deptPaid": (dept_stats | map(attribute='Paid') | list),
+  "deptRate": (dept_stats | map(attribute='Rate') | list)
+} | tojson }}
+</script>
+
+<script>
+  const raw = document.getElementById('dashboard-data').textContent || '{}';
+  const dashboardData = JSON.parse(raw);
+
+  const collectionData = dashboardData.collection || [0,0];
+  const deptLabels = dashboardData.deptLabels || [];
+  const deptPaid = dashboardData.deptPaid || [];
+  const deptRate = dashboardData.deptRate || [];
 
   new Chart(document.getElementById('collectionRateChart'), {
     type: 'doughnut',
